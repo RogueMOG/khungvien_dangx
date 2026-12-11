@@ -8,15 +8,17 @@ interface Props {
   ratio: RatioId
   caption: string
   handle: string
+  avatar: PhotoSource | null
+  crop: boolean
   isSample: boolean
 }
 
-export function Stage({ photo, frame, ratio, caption, handle, isSample }: Props) {
+export function Stage({ photo, frame, ratio, caption, handle, avatar, crop, isSample }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    if (ref.current) renderFrame(ref.current, photo, frame, { ratio, long: 1400, caption, handle, watermark: false })
-  }, [photo, frame, ratio, caption, handle])
+    if (ref.current) renderFrame(ref.current, photo, frame, { ratio, long: 1400, caption, handle, avatar, crop, watermark: false })
+  }, [photo, frame, ratio, caption, handle, avatar, crop])
 
   return (
     <div className="glass rounded-3xl p-3">

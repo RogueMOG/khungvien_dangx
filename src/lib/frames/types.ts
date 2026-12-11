@@ -21,6 +21,8 @@ export interface FrameCtx {
   handle: string
   /** the user's photo, for frames that echo it (e.g. a blurred backdrop) */
   src?: { el: CanvasImageSource; w: number; h: number }
+  /** optional user avatar that replaces the default badge / initial */
+  avatar?: { el: CanvasImageSource; w: number; h: number }
 }
 
 export interface FrameDef {
@@ -36,6 +38,13 @@ export interface FrameDef {
   back: (f: FrameCtx) => void
   /** painted after the photo */
   front?: (f: FrameCtx) => void
+}
+
+/** Draw an image to cover a d x d square centred on (cx, cy). The caller sets the clip. */
+export function drawCover(c: CanvasRenderingContext2D, img: { el: CanvasImageSource; w: number; h: number }, cx: number, cy: number, d: number) {
+  const k = Math.max(d / img.w, d / img.h)
+  c.imageSmoothingQuality = 'high'
+  c.drawImage(img.el, cx - (img.w * k) / 2, cy - (img.h * k) / 2, img.w * k, img.h * k)
 }
 
 export function tilted(f: FrameCtx, angle: number, fn: () => void) {

@@ -1,5 +1,5 @@
 import { DISPLAY, MONO, alpha, fill, handleOf, label, measure, rand, seedOf } from './art-kit'
-import { type FrameCtx, type FrameDef, pad, rr } from './types'
+import { type FrameCtx, type FrameDef, drawCover, pad, rr } from './types'
 
 /* ---------- Art deco ---------- */
 const DECOS = [
@@ -138,7 +138,16 @@ const game: FrameDef[] = GAMES.map((g) => ({
     c.strokeStyle = g.a
     c.lineWidth = 5 * u
     c.strokeRect(ax, ay, 118 * u, 118 * u)
-    label(f, (h.replace('@', '')[0] ?? 'F').toUpperCase(), ax + 59 * u, ay + 62 * u, 84 * u, g.a, { align: 'center' })
+    if (f.avatar) {
+      c.save()
+      c.beginPath()
+      c.rect(ax, ay, 118 * u, 118 * u)
+      c.clip()
+      drawCover(c, f.avatar, ax + 59 * u, ay + 59 * u, 118 * u)
+      c.restore()
+    } else {
+      label(f, (h.replace('@', '')[0] ?? 'F').toUpperCase(), ax + 59 * u, ay + 62 * u, 84 * u, g.a, { align: 'center' })
+    }
     label(f, h, ax + 146 * u, ay + 26 * u, 42 * u, '#ffffff', { max: rect.w * 0.4 })
     const lvx = ax + 146 * u + Math.min(measure(f, h, 42 * u), rect.w * 0.4) + 20 * u
     c.fillStyle = g.a
@@ -279,7 +288,16 @@ function avatar(f: FrameCtx, x: number, y: number, r: number, color: string) {
   c.beginPath()
   c.arc(x, y, r, 0, Math.PI * 2)
   c.fill()
-  label(f, (handleOf(f).replace('@', '')[0] ?? 'F').toUpperCase(), x, y + r * 0.06, r * 1.1, '#ffffff', { align: 'center' })
+  if (f.avatar) {
+    c.save()
+    c.beginPath()
+    c.arc(x, y, r, 0, Math.PI * 2)
+    c.clip()
+    drawCover(c, f.avatar, x, y, r * 2)
+    c.restore()
+  } else {
+    label(f, (handleOf(f).replace('@', '')[0] ?? 'F').toUpperCase(), x, y + r * 0.06, r * 1.1, '#ffffff', { align: 'center' })
+  }
 }
 
 function tick(f: FrameCtx, x: number, y: number, r: number) {

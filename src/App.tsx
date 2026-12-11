@@ -29,6 +29,8 @@ function Framey() {
   const [ratio, setRatio] = useState<RatioId>('16:9')
   const [caption, setCaption] = useState('')
   const [handle, setHandle] = useState('@yourhandle')
+  const [avatar, setAvatar] = useState<PhotoSource | null>(null)
+  const [crop, setCrop] = useState(false)
   const [paid, setPaid] = useState<Record<string, `0x${string}`>>({})
 
   const active = photo ?? sample
@@ -49,7 +51,7 @@ function Framey() {
 
   const download = (long: number, watermark: boolean, suffix: string) => {
     const canvas = document.createElement('canvas')
-    renderFrame(canvas, active.src, frame, { ratio, long, caption, handle, watermark })
+    renderFrame(canvas, active.src, frame, { ratio, long, caption, handle, avatar, crop, watermark })
     canvas.toBlob((blob) => {
       if (!blob) {
         toast.error('Không tạo được ảnh. Thử lại.')
@@ -80,12 +82,16 @@ function Framey() {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
           <div className="space-y-4 lg:sticky lg:top-4 lg:self-start">
             <PhotoDrop hasPhoto={Boolean(photo)} onPhoto={onPhoto} />
-            <Stage photo={active.src} frame={frame} ratio={ratio} caption={caption} handle={handle} isSample={!photo} />
+            <Stage photo={active.src} frame={frame} ratio={ratio} caption={caption} handle={handle} avatar={avatar} crop={crop} isSample={!photo} />
             <Controls
               ratio={ratio}
               caption={caption}
               handle={handle}
               onHandle={setHandle}
+              crop={crop}
+              onCrop={setCrop}
+              avatar={avatar}
+              onAvatar={setAvatar}
               onRatio={setRatio}
               onCaption={setCaption}
               hasPhoto={Boolean(photo)}
@@ -95,7 +101,7 @@ function Framey() {
               onDownloadHd={() => download(2400, false, 'hd')}
             />
           </div>
-          <Gallery photo={active.src} ratio={ratio} caption={caption} handle={handle} frameId={frameId} onSelect={setFrameId} onDestination={setRatio} />
+          <Gallery photo={active.src} ratio={ratio} caption={caption} handle={handle} avatar={avatar} crop={crop} frameId={frameId} onSelect={setFrameId} onDestination={setRatio} />
         </div>
       </main>
     </div>

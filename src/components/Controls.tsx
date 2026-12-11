@@ -1,5 +1,6 @@
 import { Download } from 'lucide-react'
-import { RATIOS, type RatioId } from '@/lib/render'
+import { type PhotoSource, RATIOS, type RatioId } from '@/lib/render'
+import { AvatarPicker } from './AvatarPicker'
 import { HdUnlock } from './HdUnlock'
 
 interface Props {
@@ -7,6 +8,10 @@ interface Props {
   caption: string
   handle: string
   onHandle: (h: string) => void
+  crop: boolean
+  onCrop: (v: boolean) => void
+  avatar: PhotoSource | null
+  onAvatar: (a: PhotoSource | null) => void
   onRatio: (r: RatioId) => void
   onCaption: (c: string) => void
   hasPhoto: boolean
@@ -16,7 +21,7 @@ interface Props {
   onDownloadHd: () => void
 }
 
-export function Controls({ ratio, caption, handle, onHandle, onRatio, onCaption, hasPhoto, paidTx, onPaid, onDownloadFree, onDownloadHd }: Props) {
+export function Controls({ ratio, caption, handle, onHandle, crop, onCrop, avatar, onAvatar, onRatio, onCaption, hasPhoto, paidTx, onPaid, onDownloadFree, onDownloadHd }: Props) {
   return (
     <section className="glass space-y-4 rounded-3xl p-4">
       <div>
@@ -40,6 +45,16 @@ export function Controls({ ratio, caption, handle, onHandle, onRatio, onCaption,
           })}
         </div>
       </div>
+
+      <label className="inner flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2">
+        <span className="text-xs text-pretty" style={{ color: 'var(--ink-2)' }}>
+          <span className="block text-sm font-medium">Cắt ảnh cho đầy khung</span>
+          Tắt: giữ nguyên toàn bộ ảnh, phần thừa được làm mờ.
+        </span>
+        <input type="checkbox" checked={crop} onChange={(e) => onCrop(e.target.checked)} className="size-5 shrink-0 accent-[var(--accent)]" />
+      </label>
+
+      <AvatarPicker avatar={avatar} onChange={onAvatar} />
 
       <label className="block">
         <span className="mb-1.5 block text-[11px] font-semibold uppercase" style={{ color: 'var(--subtle)', letterSpacing: '0.08em' }}>

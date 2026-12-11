@@ -1,4 +1,4 @@
-import { type FrameCtx, type FrameDef, rr } from './types'
+import { type FrameCtx, type FrameDef, drawCover, rr } from './types'
 
 export type BadgeKind = 'btc' | 'eth' | 'usdc' | 'sol' | 'star' | 'bolt' | 'flame' | 'crown'
 
@@ -282,7 +282,21 @@ export function badge(f: FrameCtx, t: Theme, cx: number, cy: number, R: number, 
   c.beginPath()
   c.arc(cx, cy, R * 0.8, 0, Math.PI * 2)
   c.stroke()
-  glyph(c, t.badge, cx, cy, R * 0.85, '#ffffff', flat ? '#111111' : 'rgba(40,18,0,0.85)')
+  if (f.avatar) {
+    c.save()
+    c.beginPath()
+    c.arc(cx, cy, R * 0.8, 0, Math.PI * 2)
+    c.clip()
+    drawCover(c, f.avatar, cx, cy, R * 1.6)
+    c.restore()
+    c.lineWidth = R * 0.07
+    c.strokeStyle = flat ? '#111111' : 'rgba(255,255,255,0.6)'
+    c.beginPath()
+    c.arc(cx, cy, R * 0.8, 0, Math.PI * 2)
+    c.stroke()
+  } else {
+    glyph(c, t.badge, cx, cy, R * 0.85, '#ffffff', flat ? '#111111' : 'rgba(40,18,0,0.85)')
+  }
   c.restore()
 }
 

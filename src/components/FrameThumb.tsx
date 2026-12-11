@@ -8,12 +8,14 @@ interface Props {
   ratio: RatioId
   caption: string
   handle: string
+  avatar: PhotoSource | null
+  crop: boolean
   selected: boolean
   aspect: number
   onSelect: (id: string) => void
 }
 
-function FrameThumbBase({ frame, photo, ratio, caption, handle, selected, aspect, onSelect }: Props) {
+function FrameThumbBase({ frame, photo, ratio, caption, handle, avatar, crop, selected, aspect, onSelect }: Props) {
   const wrap = useRef<HTMLButtonElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [seen, setSeen] = useState(false)
@@ -35,8 +37,8 @@ function FrameThumbBase({ frame, photo, ratio, caption, handle, selected, aspect
   }, [])
 
   useEffect(() => {
-    if (seen && canvas.current) renderFrame(canvas.current, photo, frame, { ratio, long: 360, caption, handle, watermark: false })
-  }, [seen, photo, frame, ratio, caption, handle])
+    if (seen && canvas.current) renderFrame(canvas.current, photo, frame, { ratio, long: 360, caption, handle, avatar, crop, watermark: false })
+  }, [seen, photo, frame, ratio, caption, handle, avatar, crop])
 
   return (
     <button

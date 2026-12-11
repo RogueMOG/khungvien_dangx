@@ -1,5 +1,5 @@
 import { handleOf, label, rand, seedOf } from './art-kit'
-import { type FrameCtx, rr } from './types'
+import { type FrameCtx, drawCover, rr } from './types'
 
 export interface Glow {
   id: string
@@ -83,7 +83,8 @@ export function pixelAvatar(f: FrameCtx, cx: number, cy: number, size: number, g
   rr(c, x0, y0, size, size, size * 0.22)
   c.clip()
   const col = [g.g[0], g.g[1], g.g[2]][Math.floor(r() * 3)]
-  for (let y = 0; y < n; y++) {
+  if (f.avatar) drawCover(c, f.avatar, cx, cy, size)
+  else for (let y = 0; y < n; y++) {
     for (let x = 0; x < 4; x++) {
       if (r() < 0.5) continue
       c.fillStyle = r() < 0.2 ? '#ffffff' : col

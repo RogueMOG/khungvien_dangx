@@ -9,20 +9,21 @@ interface Props {
   ratio: RatioId
   caption: string
   handle: string
+  avatar: PhotoSource | null
+  crop: boolean
   frameId: string
   onSelect: (id: string) => void
   onDestination: (ratio: RatioId) => void
 }
 
-export function Gallery({ photo, ratio, caption, handle, frameId, onSelect, onDestination }: Props) {
+export function Gallery({ photo, ratio, caption, handle, avatar, crop, frameId, onSelect, onDestination }: Props) {
   const [category, setCategory] = useState<CategoryId | 'all'>('soft')
   const [query, setQuery] = useState('')
   const [dest, setDest] = useState<string | null>(null)
   const deferredCaption = useDeferredValue(caption)
   const deferredHandle = useDeferredValue(handle)
 
-  const { W, H } = canvasSize(ratio, photo, 360)
-  const aspect = W / H
+  const aspect = ratio === 'auto' ? 1.3 : (() => { const { W, H } = canvasSize(ratio, photo, 360); return W / H })()
 
   const frames = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -105,7 +106,7 @@ export function Gallery({ photo, ratio, caption, handle, frameId, onSelect, onDe
       ) : (
         <div className="mt-3 grid grid-cols-2 gap-1 sm:grid-cols-3 xl:grid-cols-4">
           {frames.map((f) => (
-            <FrameThumb key={f.id} frame={f} photo={photo} ratio={ratio} caption={deferredCaption} handle={deferredHandle} selected={f.id === frameId} aspect={aspect} onSelect={onSelect} />
+            <FrameThumb key={f.id} frame={f} photo={photo} ratio={ratio} caption={deferredCaption} handle={deferredHandle} avatar={avatar} crop={crop} selected={f.id === frameId} aspect={aspect} onSelect={onSelect} />
           ))}
         </div>
       )}
