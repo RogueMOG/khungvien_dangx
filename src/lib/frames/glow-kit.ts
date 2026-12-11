@@ -66,6 +66,7 @@ export function glowRing(f: FrameCtx, g: Glow, inflate: number, lw: number, opts
 
 /** Small pixel-art avatar derived from the handle. */
 export function pixelAvatar(f: FrameCtx, cx: number, cy: number, size: number, g: Glow, dark = true) {
+  if (!f.avatar) return
   const { c, u } = f
   const r = rand(seedOf(handleOf(f)))
   const n = 7

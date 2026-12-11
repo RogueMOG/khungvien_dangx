@@ -77,7 +77,7 @@ const browsers: FrameDef[] = BROWSERS.map((s, i) => ({
     f.c.fillStyle = s.pill
     rr(f.c, px, cy - 24 * u, pw, 48 * u, 24 * u)
     f.c.fill()
-    text(f, f.caption || 'framey.app/post', px + 28 * u, cy, 24 * u, s.ink, { font: MONO, maxWidth: pw - 56 * u })
+    text(f, f.caption, px + 28 * u, cy, 24 * u, s.ink, { font: MONO, maxWidth: pw - 56 * u })
   },
 }))
 
@@ -155,7 +155,7 @@ const retros: FrameDef[] = RETROS.map((s) => ({
       c.lineWidth = 3 * u
       c.strokeRect(m, m, W - 2 * m, H - 2 * m)
     }
-    text(f, f.caption ? `> ${f.caption}` : `~/${s.label}`, m + 28 * u, m + bar / 2, 30 * u, s.titleInk, {
+    text(f, f.caption ? `> ${f.caption}` : '', m + 28 * u, m + bar / 2, 30 * u, s.titleInk, {
       font: s.id.startsWith('term') ? MONO : "'DM Sans', sans-serif",
       weight: 700,
       maxWidth: W - 2 * m - 150 * u,
@@ -199,7 +199,7 @@ const socials: FrameDef[] = SOCIALS.map((s) => ({
       c.fillStyle = s.edge
       c.fillRect(0, 0, W, 4 * u)
       dot(f, 62 * u, 59 * u, 22 * u, '#1061a6')
-      text(f, f.caption || 'Chủ đề mới', 104 * u, 59 * u, 34 * u, s.ink, { weight: 700, maxWidth: W - 160 * u })
+      text(f, f.caption, 104 * u, 59 * u, 34 * u, s.ink, { weight: 700, maxWidth: W - 160 * u })
     }
     c.strokeStyle = s.edge
     c.lineWidth = 3 * u

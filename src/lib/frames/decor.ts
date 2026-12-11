@@ -31,7 +31,7 @@ const films: FrameDef[] = FILMS.map(([name, bg, hole, ink], i) => ({
   },
   front: (f) => {
     const { H, u } = f
-    text(f, f.caption ? f.caption.toUpperCase() : 'ISO 400  ▸ 24', 48 * u, H - 20 * u - 90 * u - 18 * u, 22 * u, ink, {
+    text(f, f.caption ? f.caption.toUpperCase() : '', 48 * u, H - 20 * u - 90 * u - 18 * u, 22 * u, ink, {
       font: "'JetBrains Mono', Menlo, monospace",
       maxWidth: f.W - 96 * u,
     })

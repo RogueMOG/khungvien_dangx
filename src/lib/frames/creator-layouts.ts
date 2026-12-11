@@ -109,8 +109,9 @@ function headerBack(f: FrameCtx, t: Theme, seed: number) {
 function headerFront(f: FrameCtx, t: Theme) {
   const { c, W, u, rect } = f
   badge(f, t, 150 * u, 84 * u, 56 * u)
-  const title = (f.caption || 'NEW POST').toUpperCase()
-  text(f, title, 236 * u, 84 * u, 62 * u, '#ffffff', { font: DISPLAY, weight: 700, maxWidth: W - 236 * u - 360 * u })
+  if (f.caption) {
+    text(f, f.caption.toUpperCase(), 236 * u, 84 * u, 62 * u, '#ffffff', { font: DISPLAY, weight: 700, maxWidth: W - 236 * u - 360 * u })
+  }
   hazard(c, W - 84 * u - 150 * u, 72 * u, 4, 14 * u, 22 * u, t.accent)
   sparkle(c, W - 100 * u, 40 * u, 14 * u, t.hi)
   handleTag(f, t, rect.x + rect.w + 4 * u, rect.y + rect.h + 28 * u, 62 * u)

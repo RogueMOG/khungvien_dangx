@@ -191,14 +191,12 @@ const ticket: FrameDef[] = pals('sunny', 'candy', 'ocean', 'noir').map((p) => {
       c.save()
       c.translate(sx, t.y + t.h / 2 - 30 * u)
       c.rotate(-Math.PI / 2)
-      label(f, 'ADMIT ONE', 0, 0, 56 * u, '#ffffff', { align: 'center', spacing: 8 * u })
       label(f, handleOf(f), 0, 70 * u, 30 * u, '#ffffff', { align: 'center', font: "'JetBrains Mono', monospace", weight: 500, max: 340 * u })
       c.restore()
       const r = rand(seedOf(p.id + 'tk'))
       c.fillStyle = '#ffffff'
       for (let y = t.y + t.h - 190 * u; y < t.y + t.h - 60 * u; y += 8 * u) c.fillRect(sx - 60 * u, y, (30 + r() * 90) * u, (2 + r() * 3) * u)
-      label(f, (f.caption || 'GENERAL ADMISSION').toUpperCase(), rect.x, t.y + 54 * u, 34 * u, '#101010', { spacing: 6 * u, max: rect.w })
-      label(f, 'No. 0001', rect.x + rect.w, t.y + t.h - 50 * u, 26 * u, '#101010', { align: 'right', font: "'JetBrains Mono', monospace", weight: 500 })
+      label(f, f.caption.toUpperCase(), rect.x, t.y + 54 * u, 34 * u, '#101010', { spacing: 6 * u, max: rect.w })
       void H
     },
   }

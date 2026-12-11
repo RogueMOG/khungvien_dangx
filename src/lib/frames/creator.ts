@@ -118,14 +118,6 @@ function topTab(f: FrameCtx, t: Theme) {
 
 function hudFront(f: FrameCtx, t: Theme) {
   const { c, W, H, u, rect } = f
-  c.fillStyle = 'rgba(0,0,0,0.75)'
-  rr(c, rect.x, rect.y - 70 * u, 190 * u, 50 * u, 8 * u)
-  c.fill()
-  c.fillStyle = '#ff3b3b'
-  c.beginPath()
-  c.arc(rect.x + 28 * u, rect.y - 45 * u, 10 * u, 0, Math.PI * 2)
-  c.fill()
-  text(f, 'LIVE', rect.x + 54 * u, rect.y - 44 * u, 28 * u, '#ffffff', { weight: 700, font: "'JetBrains Mono', monospace" })
   if (f.caption) {
     text(f, f.caption, rect.x + rect.w, rect.y - 45 * u, 28 * u, t.hi, { align: 'right', font: "'JetBrains Mono', monospace", maxWidth: rect.w - 240 * u })
   }

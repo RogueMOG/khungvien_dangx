@@ -112,9 +112,10 @@ const author: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky').map((g) => ({
   front: (f) => {
     const { c, u, rect } = f
     const h = handleOf(f)
+    const off = f.avatar ? 104 * u : 0
     pixelAvatar(f, rect.x + 44 * u, 92 * u, 76 * u, g)
-    label(f, h, rect.x + 104 * u, 76 * u, 38 * u, '#ffffff', { max: rect.w * 0.5 })
-    const tx = rect.x + 104 * u + Math.min(measure(f, h, 38 * u), rect.w * 0.5) + 26 * u
+    label(f, h, rect.x + off, 76 * u, 38 * u, '#ffffff', { max: rect.w * 0.5 })
+    const tx = rect.x + off + Math.min(measure(f, h, 38 * u), rect.w * 0.5) + 26 * u
     c.fillStyle = g.g[1]
     c.beginPath()
     c.arc(tx, 76 * u, 14 * u, 0, Math.PI * 2)
@@ -128,7 +129,7 @@ const author: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky').map((g) => ({
     c.lineTo(tx - 1 * u, 82 * u)
     c.lineTo(tx + 7 * u, 70 * u)
     c.stroke()
-    label(f, f.caption || 'vừa xong', rect.x + 104 * u, 116 * u, 26 * u, 'rgba(255,255,255,0.6)', { weight: 500, max: rect.w * 0.6 })
+    label(f, f.caption, rect.x + off, 116 * u, 26 * u, 'rgba(255,255,255,0.6)', { weight: 500, max: rect.w * 0.6 })
     label(f, `X : ${h}`, rect.x + rect.w, rect.y + rect.h + 62 * u, 24 * u, 'rgba(255,255,255,0.7)', { align: 'right', weight: 500, max: rect.w * 0.5 })
   },
 }))

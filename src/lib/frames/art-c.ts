@@ -75,7 +75,7 @@ const deco: FrameDef[] = DECOS.map((d) => ({
     c.restore()
     c.fillRect(W / 2 - 300 * u, 91 * u, 250 * u, 3 * u)
     c.fillRect(W / 2 + 50 * u, 91 * u, 250 * u, 3 * u)
-    label(f, (f.caption || 'PREMIUM EDITION').toUpperCase(), W / 2, 134 * u, 38 * u, d.c1, { align: 'center', spacing: 10 * u, max: W - 340 * u, weight: 500 })
+    label(f, f.caption.toUpperCase(), W / 2, 134 * u, 38 * u, d.c1, { align: 'center', spacing: 10 * u, max: W - 340 * u, weight: 500 })
     c.fillRect(W / 2 - 300 * u, H - 97 * u, 250 * u, 3 * u)
     c.fillRect(W / 2 + 50 * u, H - 97 * u, 250 * u, 3 * u)
     label(f, handleOf(f).toUpperCase(), W / 2, H - 96 * u, 30 * u, d.c1, { align: 'center', spacing: 6 * u, max: 500 * u, weight: 500 })
@@ -149,11 +149,6 @@ const game: FrameDef[] = GAMES.map((g) => ({
       label(f, (h.replace('@', '')[0] ?? 'F').toUpperCase(), ax + 59 * u, ay + 62 * u, 84 * u, g.a, { align: 'center' })
     }
     label(f, h, ax + 146 * u, ay + 26 * u, 42 * u, '#ffffff', { max: rect.w * 0.4 })
-    const lvx = ax + 146 * u + Math.min(measure(f, h, 42 * u), rect.w * 0.4) + 20 * u
-    c.fillStyle = g.a
-    rr(c, lvx, ay + 4 * u, 110 * u, 44 * u, 10 * u)
-    c.fill()
-    label(f, 'LV 24', lvx + 55 * u, ay + 27 * u, 28 * u, '#000000', { align: 'center' })
     const bw = Math.min(520 * u, rect.w * 0.5)
     bar(f, ax + 146 * u, ay + 64 * u, bw, 26 * u, 0.78, '#ff4b5c')
     bar(f, ax + 146 * u, ay + 98 * u, bw * 0.8, 20 * u, 0.55, '#4ad7ff')
@@ -180,7 +175,6 @@ const game: FrameDef[] = GAMES.map((g) => ({
     c.arc(mx + 40 * u, ay + 78 * u, 7 * u, 0, Math.PI * 2)
     c.fill()
     const by = rect.y + rect.h + 40 * u
-    label(f, 'XP', rect.x, by + 13 * u, 28 * u, g.a, { font: MONO })
     bar(f, rect.x + 62 * u, by, rect.w - 62 * u, 26 * u, 0.64, '#ffd23f')
     c.strokeStyle = 'rgba(0,0,0,0.5)'
     c.lineWidth = 2 * u
@@ -198,9 +192,8 @@ const game: FrameDef[] = GAMES.map((g) => ({
       c.strokeStyle = g.a
       c.lineWidth = 4 * u
       c.strokeRect(x, by + 46 * u, 64 * u, 64 * u)
-      label(f, k, x + 32 * u, by + 79 * u, 30 * u, '#ffffff', { align: 'center', font: MONO })
     })
-    label(f, (f.caption || 'PLAYER ONE').toUpperCase(), W - 90 * u, by + 78 * u, 34 * u, g.a, { align: 'right', spacing: 4 * u, max: rect.w * 0.45 })
+    label(f, f.caption.toUpperCase(), W - 90 * u, by + 78 * u, 34 * u, g.a, { align: 'right', spacing: 4 * u, max: rect.w * 0.45 })
   },
 }))
 
@@ -220,7 +213,6 @@ const news: FrameDef[] = NEWS.map((n) => ({
   back: (f) => fill(f, '#0a0a0a'),
   front: (f) => {
     const { c, u, rect } = f
-    const inkOn = n.id === 'gold' ? '#0a0a0a' : '#ffffff'
     const g = c.createLinearGradient(0, rect.y + rect.h * 0.55, 0, rect.y + rect.h)
     g.addColorStop(0, 'rgba(0,0,0,0)')
     g.addColorStop(1, 'rgba(0,0,0,0.65)')
@@ -234,7 +226,6 @@ const news: FrameDef[] = NEWS.map((n) => ({
     c.lineTo(rect.x + 30 * u, rect.y + 90 * u)
     c.closePath()
     c.fill()
-    label(f, 'LIVE', rect.x + 62 * u, rect.y + 61 * u, 38 * u, inkOn, { spacing: 5 * u })
     c.fillStyle = '#ff2b2b'
     c.beginPath()
     c.arc(rect.x + 44 * u, rect.y + 60 * u, 8 * u, 0, Math.PI * 2)
@@ -244,7 +235,6 @@ const news: FrameDef[] = NEWS.map((n) => ({
     c.beginPath()
     c.arc(rect.x + rect.w - 70 * u, rect.y + 70 * u, 38 * u, 0, Math.PI * 2)
     c.stroke()
-    label(f, 'F', rect.x + rect.w - 70 * u, rect.y + 72 * u, 42 * u, '#ffffff', { align: 'center' })
     const by = rect.y + rect.h - 210 * u
     c.fillStyle = n.acc
     c.beginPath()
@@ -254,14 +244,13 @@ const news: FrameDef[] = NEWS.map((n) => ({
     c.lineTo(rect.x + 40 * u, by + 54 * u)
     c.closePath()
     c.fill()
-    label(f, 'NEWS', rect.x + 62 * u, by + 28 * u, 30 * u, inkOn, { spacing: 4 * u })
     c.save()
     c.shadowColor = 'rgba(0,0,0,0.4)'
     c.shadowBlur = 16 * u
     c.fillStyle = '#ffffff'
     c.fillRect(rect.x + 40 * u, by + 54 * u, rect.w - 140 * u, 84 * u)
     c.restore()
-    label(f, (f.caption || handleOf(f)).toUpperCase(), rect.x + 66 * u, by + 97 * u, 50 * u, '#0a0a0a', { max: rect.w - 200 * u })
+    label(f, f.caption.toUpperCase(), rect.x + 66 * u, by + 97 * u, 50 * u, '#0a0a0a', { max: rect.w - 200 * u })
     c.fillStyle = '#111111'
     c.fillRect(rect.x + 40 * u, by + 138 * u, rect.w - 140 * u, 46 * u)
     label(f, handleOf(f), rect.x + 66 * u, by + 162 * u, 28 * u, '#ffffff', { font: MONO, weight: 500, max: rect.w - 220 * u })
@@ -372,7 +361,7 @@ const posts: FrameDef[] = POSTS.map((p) => ({
       c.fill()
       avatar(f, 150 * u, rect.y + rect.h - 20 * u, 52 * u, '#ff7ab8')
       label(f, h, rect.x, rect.y - 46 * u, 28 * u, p.sub, { weight: 500 })
-      label(f, f.caption || 'Delivered', rect.x + rect.w + 16 * u, rect.y + rect.h + 56 * u, 24 * u, p.sub, { align: 'right', weight: 500 })
+      label(f, f.caption, rect.x + rect.w + 16 * u, rect.y + rect.h + 56 * u, 24 * u, p.sub, { align: 'right', weight: 500 })
       return
     }
     const card = p.id === 'thread' ? { x: 70 * u, y: 50 * u, w: W - 140 * u, h: H - 100 * u } : { x: 70 * u, y: 50 * u, w: W - 140 * u, h: H - 100 * u }
@@ -394,14 +383,14 @@ const posts: FrameDef[] = POSTS.map((p) => ({
       c.stroke()
       label(f, h.replace('@', ''), 250 * u, 108 * u, 36 * u, p.ink, { max: W * 0.4 })
       tick(f, 250 * u + measure(f, h.replace('@', ''), 36 * u) + 24 * u, 108 * u, 14 * u)
-      label(f, f.caption || 'now', 250 * u, 154 * u, 30 * u, p.sub, { weight: 500, max: W * 0.5 })
+      label(f, f.caption, 250 * u, 154 * u, 30 * u, p.sub, { weight: 500, max: W * 0.5 })
       icons(f, 250 * u, H - 128 * u, 90 * u, p.sub)
       return
     }
     avatar(f, 190 * u, 138 * u, 54 * u, '#ffb21a')
     label(f, h.replace('@', ''), 270 * u, 116 * u, 38 * u, p.ink, { max: W * 0.4 })
     tick(f, 270 * u + measure(f, h.replace('@', ''), 38 * u) + 26 * u, 116 * u, 15 * u)
-    label(f, `${h} · ${f.caption || 'now'}`, 270 * u, 162 * u, 28 * u, p.sub, { weight: 500, font: "'DM Sans', sans-serif", max: W * 0.55 })
+    label(f, f.caption ? `${h} · ${f.caption}` : h, 270 * u, 162 * u, 28 * u, p.sub, { weight: 500, font: "'DM Sans', sans-serif", max: W * 0.55 })
     c.strokeStyle = p.line
     c.lineWidth = 3 * u
     c.beginPath()

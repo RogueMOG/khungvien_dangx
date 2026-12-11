@@ -44,8 +44,6 @@ function camOverlay(f: FrameCtx, ink: string) {
   c.beginPath()
   c.arc(x0 + 30 * u, y0 + 40 * u, 13 * u, 0, Math.PI * 2)
   c.fill()
-  label(f, 'REC', x0 + 56 * u, y0 + 41 * u, 34 * u, ink, { font: MONO })
-  label(f, '00:00:24:12', x1 - 120 * u, y0 + 41 * u, 30 * u, ink, { font: MONO, weight: 500, align: 'right' })
   c.strokeStyle = ink
   c.lineWidth = 4 * u
   c.strokeRect(x1 - 92 * u, y0 + 25 * u, 72 * u, 32 * u)
@@ -58,11 +56,9 @@ function camOverlay(f: FrameCtx, ink: string) {
   c.lineTo(x0 + 38 * u, y1 - 37 * u)
   c.closePath()
   c.fill()
-  label(f, 'PLAY', x0 + 54 * u, y1 - 37 * u, 30 * u, ink, { font: MONO })
   label(f, handleOf(f), W / 2, y1 - 36 * u, 30 * u, ink, { font: MONO, weight: 500, align: 'center', max: rect.w * 0.4 })
   c.lineWidth = 3 * u
   c.strokeRect(x1 - 80 * u, y1 - 58 * u, 80 * u, 42 * u)
-  label(f, 'HD', x1 - 40 * u, y1 - 36 * u, 26 * u, ink, { font: MONO, align: 'center' })
   c.fillStyle = 'rgba(0,0,0,0.10)'
   for (let y = 0; y < H; y += 5 * u) c.fillRect(0, y, W, 2 * u)
   c.restore()
@@ -129,7 +125,7 @@ const stamps: FrameDef[] = STAMPS.map((s) => {
       c.lineWidth = 3 * u
       c.strokeRect(px + 26 * u, py + 26 * u, pw - 52 * u, ph - 52 * u)
       label(f, handleOf(f).toUpperCase(), rect.x, rect.y + rect.h + 66 * u, 36 * u, s.ink, { max: rect.w * 0.55 })
-      label(f, (f.caption || 'AIR MAIL').toUpperCase(), rect.x + rect.w, rect.y + rect.h + 66 * u, 36 * u, s.ink, { align: 'right', max: rect.w * 0.4, spacing: 4 * u })
+      label(f, f.caption.toUpperCase(), rect.x + rect.w, rect.y + rect.h + 66 * u, 36 * u, s.ink, { align: 'right', max: rect.w * 0.4, spacing: 4 * u })
     },
     front: (f) => {
       const { c, u, rect } = f
@@ -151,8 +147,6 @@ const stamps: FrameDef[] = STAMPS.map((s) => {
         c.bezierCurveTo(cx - 170 * u, cy - 60 * u + i * 20 * u, cx - 230 * u, cy - 20 * u + i * 20 * u, cx - 330 * u, cy - 40 * u + i * 20 * u)
         c.stroke()
       }
-      label(f, 'FRAMEY', cx, cy - 4 * u, 22 * u, '#2b2b2b', { align: 'center' })
-      label(f, 'POST', cx, cy + 22 * u, 22 * u, '#2b2b2b', { align: 'center' })
       c.restore()
     },
   }
@@ -242,9 +236,7 @@ const prints: FrameDef[] = PRINTS.map((p) => ({
     c.moveTo(bx + bw * 0.55, by + bh / 2); c.lineTo(bx + bw * 0.55, by + bh)
     c.stroke()
     label(f, `DRAWN BY  ${handleOf(f)}`, bx + 20 * u, by + bh * 0.25, 28 * u, p.line, { font: MONO, weight: 500, max: bw - 40 * u })
-    label(f, 'SCALE 1:1', bx + 20 * u, by + bh * 0.75, 26 * u, p.line, { font: MONO, weight: 500 })
-    label(f, 'SHEET 01/01', bx + bw * 0.55 + 20 * u, by + bh * 0.75, 26 * u, p.line, { font: MONO, weight: 500 })
-    label(f, (f.caption || 'FRAME DETAIL').toUpperCase(), 70 * u, H - 100 * u, 34 * u, p.line, { font: DISPLAY, max: bx - 120 * u })
+    label(f, f.caption.toUpperCase(), 70 * u, H - 100 * u, 34 * u, p.line, { font: DISPLAY, max: bx - 120 * u })
     c.restore()
   },
 }))

@@ -75,7 +75,6 @@ const scrap: FrameDef[] = pals('sunny', 'candy', 'ocean', 'mint').map((p) => ({
     c.strokeStyle = p.ink
     c.lineWidth = 4 * u
     c.stroke()
-    label(f, 'NEW', 0, 2 * u, 28 * u, p.ink, { align: 'center' })
     c.restore()
   },
 }))
@@ -155,7 +154,7 @@ const vapor: FrameDef[] = VAPOR.map((v) => ({
       c.fillRect(win.x + win.w - (i + 1) * 46 * u, win.y + 14 * u, 32 * u, 32 * u)
       c.strokeRect(win.x + win.w - (i + 1) * 46 * u, win.y + 14 * u, 32 * u, 32 * u)
     }
-    label(f, f.caption || 'photo.exe', win.x + 24 * u, win.y + 31 * u, 30 * u, '#ffffff', { max: win.w - 250 * u })
+    label(f, f.caption, win.x + 24 * u, win.y + 31 * u, 30 * u, '#ffffff', { max: win.w - 250 * u })
     label(f, handleOf(f), win.x + 20 * u, win.y + win.h - 28 * u, 26 * u, '#1a0b3b', { font: MONO, weight: 500, max: win.w - 40 * u })
   },
 }))
@@ -178,18 +177,20 @@ const comic: FrameDef[] = pals('sunny', 'candy', 'ocean', 'coral').map((p) => ({
   },
   front: (f) => {
     const { c, u, rect } = f
-    c.save()
-    c.translate(rect.x + rect.w - 40 * u, rect.y + 56 * u)
-    c.rotate(0.18)
-    starPath(c, 0, 0, 120 * u, 84 * u, 14)
-    c.fillStyle = p.paper
-    c.fill()
-    c.lineWidth = 7 * u
-    c.strokeStyle = p.ink
-    c.lineJoin = 'round'
-    c.stroke()
-    label(f, (f.caption || 'WOW!').toUpperCase(), 0, 4 * u, 38 * u, p.a, { align: 'center', max: 150 * u })
-    c.restore()
+    if (f.caption) {
+      c.save()
+      c.translate(rect.x + rect.w - 40 * u, rect.y + 56 * u)
+      c.rotate(0.18)
+      starPath(c, 0, 0, 120 * u, 84 * u, 14)
+      c.fillStyle = p.paper
+      c.fill()
+      c.lineWidth = 7 * u
+      c.strokeStyle = p.ink
+      c.lineJoin = 'round'
+      c.stroke()
+      label(f, f.caption.toUpperCase(), 0, 4 * u, 38 * u, p.a, { align: 'center', max: 150 * u })
+      c.restore()
+    }
     const h = handleOf(f)
     const w = measure(f, h, 36 * u) + 60 * u
     const x = rect.x - 10 * u
@@ -224,9 +225,7 @@ const magazine: FrameDef[] = MAGS.map((m) => ({
     fill(f, m.bg)
     c.fillStyle = m.ink
     c.fillRect(56 * u, 56 * u, W - 112 * u, 4 * u)
-    label(f, 'NO. 01', 56 * u, 90 * u, 22 * u, m.ink, { font: MONO, weight: 500 })
-    label(f, 'EXCLUSIVE', W - 56 * u, 90 * u, 22 * u, m.ink, { font: MONO, weight: 500, align: 'right' })
-    label(f, (f.caption || 'FRAMEY').toUpperCase(), W / 2, 156 * u, 130 * u, m.ink, { align: 'center', max: W - 140 * u, spacing: -4 * u })
+    label(f, f.caption.toUpperCase(), W / 2, 156 * u, 130 * u, m.ink, { align: 'center', max: W - 140 * u, spacing: -4 * u })
     c.fillStyle = m.acc
     c.fillRect(56 * u, rect.y - 22 * u, 120 * u, 8 * u)
     c.fillStyle = m.ink
@@ -239,7 +238,6 @@ const magazine: FrameDef[] = MAGS.map((m) => ({
     g.addColorStop(1, 'rgba(0,0,0,0.7)')
     c.fillStyle = g
     c.fillRect(rect.x, rect.y + rect.h * 0.55, rect.w, rect.h * 0.45)
-    label(f, 'COVER STORY', rect.x + 40 * u, rect.y + rect.h - 120 * u, 26 * u, m.acc, { font: MONO, weight: 700, spacing: 4 * u })
     label(f, handleOf(f), rect.x + 40 * u, rect.y + rect.h - 66 * u, 66 * u, '#ffffff', { max: rect.w * 0.6 })
     const r = rand(seedOf(m.id))
     const bx = rect.x + rect.w - 200 * u
@@ -254,7 +252,6 @@ const magazine: FrameDef[] = MAGS.map((m) => ({
     starPath(c, 0, 0, 58 * u, 44 * u, 9)
     c.fillStyle = m.acc
     c.fill()
-    label(f, 'NEW', 0, 2 * u, 26 * u, m.id === 'noir' ? '#000000' : '#ffffff', { align: 'center' })
     c.restore()
   },
 }))
