@@ -1,4 +1,4 @@
-import { alpha, handleOf, label, rand, seedOf } from './art-kit'
+import { handleOf, label, rand, seedOf } from './art-kit'
 import { type FrameCtx, rr } from './types'
 
 export interface Glow {
@@ -62,24 +62,6 @@ export function glowRing(f: FrameCtx, g: Glow, inflate: number, lw: number, opts
     c.stroke()
     c.restore()
   }
-}
-
-/** Very faint repeated handle across the background. */
-export function watermark(f: FrameCtx, color: string, a: number) {
-  const { c, W, H, u } = f
-  const text = handleOf(f).replace('@', '')
-  c.save()
-  c.translate(W / 2, H / 2)
-  c.rotate(-0.38)
-  c.fillStyle = alpha(color, a)
-  c.font = `700 ${36 * u}px 'Space Grotesk', 'DM Sans', sans-serif`
-  c.textBaseline = 'middle'
-  const stepX = Math.max(260 * u, c.measureText(text).width + 120 * u)
-  const stepY = 130 * u
-  for (let y = -H, row = 0; y < H; y += stepY, row++) {
-    for (let x = -W + (row % 2) * (stepX / 2); x < W; x += stepX) c.fillText(text, x, y)
-  }
-  c.restore()
 }
 
 /** Small pixel-art avatar derived from the handle. */

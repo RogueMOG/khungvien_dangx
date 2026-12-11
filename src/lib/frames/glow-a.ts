@@ -1,5 +1,5 @@
 import { alpha, fill, handleOf, label, measure } from './art-kit'
-import { type Glow, footer, glowRing, gradAcross, pick, pixelAvatar, sparkle4, watermark } from './glow-kit'
+import { type Glow, footer, glowRing, gradAcross, pick, pixelAvatar, sparkle4 } from './glow-kit'
 import { blurredCover } from './soft-kit'
 import { type FrameDef, pad, rr } from './types'
 
@@ -19,7 +19,6 @@ const glow: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky', 'rose').map((g) 
     amb.addColorStop(1, 'rgba(0,0,0,0)')
     c.fillStyle = amb
     c.fillRect(0, 0, W, H)
-    watermark(f, '#ffffff', 0.035)
     glowRing(f, g, 10 * u, 8 * u)
   },
   front: (f) => footer(f, g, true, 'rgba(255,255,255,0.78)'),
@@ -34,7 +33,6 @@ const glowLight: FrameDef[] = pick('aurora', 'peach', 'mint', 'rose').map((g) =>
   back: (f) => {
     const { u } = f
     fill(f, g.light)
-    watermark(f, g.ink, 0.045)
     glowRing(f, g, 10 * u, 8 * u, { blur: 26, bloom: 0.55 })
   },
   front: (f) => footer(f, g, false, g.ink),
@@ -82,7 +80,6 @@ const double: FrameDef[] = pick('aurora', 'sky', 'rose', 'mint').map((g) => ({
   back: (f) => {
     const { c, W, H, u, rect } = f
     fill(f, g.bg)
-    watermark(f, '#ffffff', 0.03)
     glowRing(f, g, 10 * u, 6 * u, { blur: 28 })
     glowRing(f, g, 32 * u, 2.5 * u, { blur: 14, bloom: 0.6, white: false, radius: 18 * u })
     c.fillStyle = g.g[1]
@@ -110,7 +107,6 @@ const author: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky').map((g) => ({
   back: (f) => {
     const { u } = f
     fill(f, g.bg)
-    watermark(f, '#ffffff', 0.03)
     glowRing(f, g, 10 * u, 7 * u)
   },
   front: (f) => {
@@ -146,7 +142,6 @@ const stack: FrameDef[] = pick('aurora', 'peach', 'mint', 'rose').map((g) => ({
   back: (f) => {
     const { c, u, rect } = f
     fill(f, g.bg)
-    watermark(f, '#ffffff', 0.03)
     const cx = rect.x + rect.w / 2
     const cy = rect.y + rect.h / 2
     const sheet = (ang: number, a: number, c0: string, c1: string, grow: number) => {

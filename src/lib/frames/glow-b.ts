@@ -1,5 +1,5 @@
 import { alpha, fill, handleOf, label, measure } from './art-kit'
-import { footer, glowRing, gradAcross, pick, sparkle4, watermark } from './glow-kit'
+import { footer, glowRing, gradAcross, pick, sparkle4 } from './glow-kit'
 import { type FrameDef, pad, rr } from './types'
 
 /* 7. Ánh sáng loang sau thẻ */
@@ -79,7 +79,6 @@ const dots: FrameDef[] = pick('aurora', 'sky', 'rose', 'peach').map((g) => ({
   back: (f) => {
     const { c, u, rect } = f
     fill(f, g.bg)
-    watermark(f, '#ffffff', 0.03)
     c.save()
     c.strokeStyle = gradAcross(f, g, rect.x, rect.y, rect.x + rect.w, rect.y + rect.h)
     c.lineWidth = 9 * u

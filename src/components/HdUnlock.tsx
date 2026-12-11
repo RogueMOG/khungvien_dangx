@@ -10,6 +10,9 @@ import { useRecipient } from '@/hooks/useRecipient'
 import { buildTxExplorerUrl } from '@/onchain-facts'
 import { PasskeyEntry, PasskeyPay } from './PasskeyPanel'
 
+/** Testing switch: set VITE_FREE_HD=true to unlock HD exports without payment. Leave unset in production. */
+const FREE_HD = import.meta.env.VITE_FREE_HD === 'true'
+
 interface Props {
   paidTx: `0x${string}` | undefined
   onPaid: (tx: `0x${string}`) => void
@@ -25,6 +28,32 @@ export function HdUnlock({ paidTx, onPaid, onDownloadHd, disabled }: Props) {
   const { setOpen } = useModal()
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState('')
+
+  if (FREE_HD) {
+    return (
+      <div className="rounded-2xl p-4" style={{ background: 'rgba(16,97,166,0.07)', border: '1px solid rgba(16,97,166,0.25)' }}>
+        <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--accent-hover)' }}>
+          <Sparkles className="size-4" /> Chế độ thử: HD miễn phí
+        </div>
+        <p className="mt-1 text-xs text-pretty" style={{ color: 'var(--muted)' }}>
+          Tải ảnh 2400px không watermark, không cần thanh toán. Chỉ dùng để thử nghiệm.
+        </p>
+        <button
+          onClick={onDownloadHd}
+          disabled={disabled}
+          className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl text-sm font-semibold text-white transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-40"
+          style={{ background: 'var(--accent)' }}
+        >
+          Tải ảnh HD
+        </button>
+        {disabled && (
+          <p className="mt-2 text-xs" style={{ color: 'var(--muted)' }}>
+            Chọn ảnh của bạn trước để tải.
+          </p>
+        )}
+      </div>
+    )
+  }
 
   if (paidTx) {
     return (
