@@ -23,7 +23,7 @@ export function Stage({ photo, frame, ratio, caption, handle, avatar, crop, isSa
   return (
     <div className="glass rounded-3xl p-3">
       <div className="checker flex min-h-[260px] items-center justify-center rounded-2xl p-3">
-        <canvas ref={ref} className="max-h-[56vh] max-w-full rounded-md" style={{ boxShadow: '0 10px 40px rgba(18,45,69,0.18)' }} />
+        <canvas ref={ref} className="max-h-[min(46vh,460px)] max-w-full rounded-md" style={{ boxShadow: '0 10px 40px rgba(18,45,69,0.18)' }} />
       </div>
       <div className="flex items-center justify-between px-2 pt-3 pb-1">
         <div className="min-w-0">

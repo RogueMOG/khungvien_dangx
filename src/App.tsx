@@ -80,7 +80,7 @@ function Framey() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
-          <div className="space-y-4 lg:sticky lg:top-4 lg:self-start">
+          <div className="scroll-thin space-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:pb-4 lg:pr-1">
             <PhotoDrop hasPhoto={Boolean(photo)} onPhoto={onPhoto} />
             <Stage photo={active.src} frame={frame} ratio={ratio} caption={caption} handle={handle} avatar={avatar} crop={crop} isSample={!photo} />
             <Controls
