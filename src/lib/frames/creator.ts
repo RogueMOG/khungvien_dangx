@@ -12,6 +12,7 @@ import {
   pixels,
   sparkle,
 } from './creator-draw'
+import { proRing, proSparkle, proTab, proTag } from './creator-pro'
 import { type FrameCtx, type FrameDef, pad, rr, strokeRR, text } from './types'
 
 export const THEMES: Theme[] = [
@@ -44,6 +45,7 @@ function layoutFor(fl: Flavor) {
   return (W: number, H: number, u: number) => {
     if (fl === 'sticker') return pad(W, H, 100 * u, 84 * u, 124 * u, 84 * u, 18 * u)
     if (fl === 'hud') return pad(W, H, 112 * u, 84 * u, 112 * u, 84 * u, 8 * u)
+    if (fl === 'trader') return pad(W, H, 128 * u, 84 * u, 134 * u, 84 * u, 24 * u)
     return pad(W, H, 128 * u, 84 * u, 124 * u, 84 * u, 24 * u)
   }
 }
@@ -159,6 +161,7 @@ function build(t: Theme, fl: Flavor): FrameDef {
         brackets(f, t)
       }
       if (fl === 'hud') strokeRR(f, 8 * u, hexA(t.accent, 0.7), 3 * u, 16 * u)
+      else if (fl === 'trader') proRing(f, t)
       else glowBorder(f, t)
     },
     front: (f) => {
@@ -167,7 +170,18 @@ function build(t: Theme, fl: Flavor): FrameDef {
         stickerFront(f, t)
         return
       }
-      if (fl === 'trader' || fl === 'arcade') topTab(f, t)
+      if (fl === 'trader') {
+        const R = 70 * u
+        const cx = rect.x + 54 * u
+        const cy = rect.y - 48 * u
+        proTab(f, t, cx, R)
+        badge(f, t, cx, cy, R)
+        proSparkle(f, t, cx + R + 6 * u, cy - 40 * u, 14 * u)
+        proSparkle(f, t, cx + R + 42 * u, cy - 10 * u, 26 * u)
+        proTag(f, t, rect.x + rect.w + 14 * u, 100 * u)
+        return
+      }
+      if (fl === 'arcade') topTab(f, t)
       else if (fl === 'cyber' || fl === 'minimal') {
         badge(f, t, rect.x + 46 * u, rect.y - 46 * u, fl === 'cyber' ? 66 * u : 58 * u)
         sparkle(f.c, rect.x + 130 * u, rect.y - 84 * u, 16 * u, t.hi)

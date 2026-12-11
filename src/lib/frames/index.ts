@@ -1,6 +1,7 @@
 import { BASIC_FRAMES } from './basic'
 import { CREATOR_FRAMES } from './creator'
 import { LAYOUT_FRAMES } from './creator-layouts'
+import { ORIGINAL } from './creator-original'
 import { GLOW_A } from './glow-a'
 import { GLOW_B } from './glow-b'
 import { ART_A } from './art-a'
@@ -14,7 +15,11 @@ import type { CategoryId, FrameDef } from './types'
 
 export type { CategoryId, FrameDef } from './types'
 
-const FLAT: FrameDef[] = [...GLOW_A, ...GLOW_B, ...LAYOUT_FRAMES, ...CREATOR_FRAMES, ...ART_A, ...ART_B, ...ART_C, ...ART_D, ...BASIC_FRAMES, ...STYLED_FRAMES, ...MOCKUP_FRAMES, ...DECOR_FRAMES]
+const RAW: FrameDef[] = [...GLOW_A, ...GLOW_B, ...LAYOUT_FRAMES, ...CREATOR_FRAMES, ...ART_A, ...ART_B, ...ART_C, ...ART_D, ...BASIC_FRAMES, ...STYLED_FRAMES, ...MOCKUP_FRAMES, ...DECOR_FRAMES]
+
+/** The reference frame the user supplied, pinned first. */
+const SAMPLE: FrameDef[] = [ORIGINAL]
+const FLAT: FrameDef[] = [...SAMPLE, ...RAW]
 
 function familyOf(id: string): string {
   const p = id.split('-')
@@ -42,6 +47,7 @@ export const ALL_FRAMES: FrameDef[] = interleave(FLAT)
 
 export const CATEGORIES: { id: CategoryId | 'all'; label: string; hint: string }[] = [
   { id: 'all', label: 'Tất cả', hint: 'Mọi khung' },
+  { id: 'sample', label: 'Mẫu của bạn', hint: 'Khung theo ảnh mẫu bạn đã gửi' },
   { id: 'soft', label: 'Nhẹ nhàng', hint: 'Viền gradient phát sáng dịu, pastel' },
   { id: 'creator', label: 'Creator', hint: 'Neon, coin, thẻ @handle' },
   { id: 'retro', label: 'Retro & Pop', hint: 'Vaporwave, truyện tranh, tem, vé, máy quay' },

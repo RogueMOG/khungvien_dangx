@@ -17,7 +17,7 @@ interface Props {
 }
 
 export function Gallery({ photo, ratio, caption, handle, avatar, crop, frameId, onSelect, onDestination }: Props) {
-  const [category, setCategory] = useState<CategoryId | 'all'>('soft')
+  const [category, setCategory] = useState<CategoryId | 'all'>('sample')
   const [query, setQuery] = useState('')
   const [dest, setDest] = useState<string | null>(null)
   const deferredCaption = useDeferredValue(caption)

@@ -1,4 +1,4 @@
-export type CategoryId = 'soft' | 'creator' | 'retro' | 'editorial' | 'playful' | 'shape' | 'classic' | 'color' | 'photo' | 'neon' | 'pattern' | 'mockup' | 'social'
+export type CategoryId = 'sample' | 'soft' | 'creator' | 'retro' | 'editorial' | 'playful' | 'shape' | 'classic' | 'color' | 'photo' | 'neon' | 'pattern' | 'mockup' | 'social'
 
 export interface Rect {
   x: number
