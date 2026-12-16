@@ -1,5 +1,5 @@
-import { alpha, fill, handleOf, label, measure } from './art-kit'
-import { footer, glowRing, gradAcross, pick, sparkle4 } from './glow-kit'
+import { alpha, fill, label } from './art-kit'
+import { glowRing, gradAcross, pick, sparkle4, topbar, withHeader } from './glow-kit'
 import { type FrameDef, pad, rr } from './types'
 
 /* 7. Ánh sáng loang sau thẻ */
@@ -24,21 +24,7 @@ const bloom: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky').map((g) => ({
     rr(c, rect.x - 8 * u, rect.y - 8 * u, rect.w + 16 * u, rect.h + 16 * u, rect.r + 8 * u)
     c.stroke()
   },
-  front: (f) => {
-    const { c, W, u, rect } = f
-    const h = handleOf(f)
-    const w = measure(f, h, 26 * u, 500) + 90 * u
-    const y = rect.y + rect.h + 40 * u
-    c.save()
-    rr(c, W / 2 - w / 2, y, w, 54 * u, 27 * u)
-    c.fillStyle = 'rgba(255,255,255,0.12)'
-    c.fill()
-    c.strokeStyle = 'rgba(255,255,255,0.45)'
-    c.lineWidth = 2.5 * u
-    c.stroke()
-    c.restore()
-    label(f, h, W / 2, y + 28 * u, 26 * u, 'rgba(255,255,255,0.92)', { align: 'center', weight: 500, max: w - 40 * u })
-  },
+  front: (f) => topbar(f, g, true, 'rgba(255,255,255,0.92)'),
 }))
 
 /* 8. Bóng màu (nền sáng) */
@@ -67,7 +53,7 @@ const tint: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky', 'rose').map((g) 
     rr(c, rect.x - 10 * u, rect.y - 10 * u, rect.w + 20 * u, rect.h + 20 * u, rect.r + 10 * u)
     c.fill()
   },
-  front: (f) => footer(f, g, false, g.ink),
+  front: (f) => topbar(f, g, false, g.ink),
 }))
 
 /* 9. Vòng chấm sáng */
@@ -98,7 +84,7 @@ const dots: FrameDef[] = pick('aurora', 'sky', 'rose', 'peach').map((g) => ({
     const { c, u, rect } = f
     sparkle4(c, rect.x + rect.w + 30 * u, rect.y - 30 * u, 16 * u, g.g[2])
     sparkle4(c, rect.x - 30 * u, rect.y + rect.h + 30 * u, 11 * u, g.g[0])
-    footer(f, g, true, 'rgba(255,255,255,0.78)')
+    topbar(f, g, true, 'rgba(255,255,255,0.78)')
   },
 }))
 
@@ -118,7 +104,7 @@ const pill: FrameDef[] = pick('aurora', 'mint', 'rose', 'sky').map((g) => ({
     c.fillRect(0, 0, W, H)
     glowRing(f, g, 10 * u, 8 * u, { blur: 40 })
   },
-  front: (f) => footer(f, g, true, 'rgba(255,255,255,0.78)'),
+  front: (f) => topbar(f, g, true, 'rgba(255,255,255,0.78)'),
 }))
 
 /* 11. Thanh gradient mảnh (sáng + tối) */
@@ -161,8 +147,8 @@ const bars: FrameDef[] = pick('aurora', 'peach', 'mint').flatMap((g) =>
         c.lineTo(rect.x + rect.w, rect.y + rect.h + 40 * u)
         c.stroke()
         c.restore()
-        label(f, f.caption || handleOf(f), rect.x, rect.y + rect.h + 82 * u, 28 * u, ink, { weight: 500, max: rect.w * 0.55 })
-        label(f, `X : ${handleOf(f)}`, rect.x + rect.w, rect.y + rect.h + 82 * u, 24 * u, ink, { align: 'right', weight: 500, max: rect.w * 0.4 })
+        label(f, f.caption, rect.x, rect.y + rect.h + 82 * u, 28 * u, ink, { weight: 500, max: rect.w * 0.55 })
+        topbar(f, g, mode === 'dark', ink)
       },
     }),
   ),
@@ -195,7 +181,7 @@ const plate: FrameDef[] = pick('aurora', 'peach', 'mint', 'rose').map((g) => ({
     c.stroke()
     c.restore()
   },
-  front: (f) => footer(f, g, true, 'rgba(255,255,255,0.78)'),
+  front: (f) => topbar(f, g, true, 'rgba(255,255,255,0.78)'),
 }))
 
 /* 13. Bong bóng màu (sáng) */
@@ -223,7 +209,7 @@ const bubbles: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky').map((g) => ({
     c.fill()
     c.restore()
   },
-  front: (f) => footer(f, g, false, g.ink),
+  front: (f) => topbar(f, g, false, g.ink),
 }))
 
 /* 14. Đường mảnh tối giản */
@@ -244,9 +230,9 @@ const hair: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky', 'rose').map((g) 
   },
   front: (f) => {
     const { u, rect } = f
-    label(f, handleOf(f), rect.x - 14 * u, rect.y + rect.h + 66 * u, 24 * u, 'rgba(255,255,255,0.75)', { weight: 500, max: rect.w * 0.5 })
+    topbar(f, g, true, 'rgba(255,255,255,0.85)')
     label(f, f.caption || '', rect.x + rect.w + 14 * u, rect.y + rect.h + 66 * u, 24 * u, 'rgba(255,255,255,0.55)', { align: 'right', weight: 500, max: rect.w * 0.45 })
   },
 }))
 
-export const GLOW_B: FrameDef[] = [...bloom, ...tint, ...dots, ...pill, ...bars, ...plate, ...bubbles, ...hair]
+export const GLOW_B: FrameDef[] = [...bloom, ...tint, ...dots, ...pill, ...bars, ...plate, ...bubbles, ...hair].map(withHeader)

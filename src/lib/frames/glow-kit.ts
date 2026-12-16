@@ -1,5 +1,5 @@
-import { handleOf, label, rand, seedOf } from './art-kit'
-import { type FrameCtx, drawCover, rr } from './types'
+import { handleOf, label, measure, rand, seedOf } from './art-kit'
+import { type FrameCtx, type FrameDef, drawCover, rr } from './types'
 
 export interface Glow {
   id: string
@@ -96,18 +96,6 @@ export function pixelAvatar(f: FrameCtx, cx: number, cy: number, size: number, g
   c.restore()
 }
 
-export function credit(f: FrameCtx, xRight: number, y: number, color: string, size = 24) {
-  label(f, `X : ${handleOf(f)}`, xRight, y, size * f.u, color, { align: 'right', weight: 500, max: f.rect.w * 0.5 })
-}
-
-/** Avatar bottom-left, "X : @handle" bottom-right. */
-export function footer(f: FrameCtx, g: Glow, dark: boolean, color: string) {
-  const { u, rect } = f
-  const y = rect.y + rect.h + 62 * u
-  pixelAvatar(f, rect.x + 34 * u, y, 62 * u, g, dark)
-  credit(f, rect.x + rect.w, y, color)
-}
-
 export function sparkle4(c: CanvasRenderingContext2D, x: number, y: number, s: number, color: string) {
   c.save()
   c.fillStyle = color
@@ -121,4 +109,119 @@ export function sparkle4(c: CanvasRenderingContext2D, x: number, y: number, s: n
   c.quadraticCurveTo(x, y, x, y - s)
   c.fill()
   c.restore()
+}
+
+/** Avatar tile: the user's avatar, or a soft gradient with the handle's initial. */
+export function avatarTile(f: FrameCtx, cx: number, cy: number, size: number, g: Glow, round = false) {
+  const { c, u } = f
+  const x0 = cx - size / 2
+  const y0 = cy - size / 2
+  const rad = round ? size / 2 : size * 0.28
+  c.save()
+  rr(c, x0, y0, size, size, rad)
+  c.clip()
+  if (f.avatar) {
+    drawCover(c, f.avatar, cx, cy, size)
+  } else {
+    const gr = c.createLinearGradient(x0, y0, x0 + size, y0 + size)
+    gr.addColorStop(0, g.g[0])
+    gr.addColorStop(1, g.g[2])
+    c.fillStyle = gr
+    c.fillRect(x0, y0, size, size)
+    label(f, (handleOf(f).replace('@', '')[0] ?? 'F').toUpperCase(), cx, cy + size * 0.04, size * 0.56, '#10131c', { align: 'center' })
+  }
+  c.restore()
+  c.save()
+  c.strokeStyle = 'rgba(255,255,255,0.35)'
+  c.lineWidth = 2 * u
+  rr(c, x0, y0, size, size, rad)
+  c.stroke()
+  c.restore()
+}
+
+export function verified(c: CanvasRenderingContext2D, x: number, y: number, r: number, color = '#ffcf33') {
+  c.save()
+  c.fillStyle = color
+  c.beginPath()
+  for (let i = 0; i < 16; i++) {
+    const a = (i * Math.PI) / 8
+    const rad = i % 2 ? r * 0.82 : r
+    c.lineTo(x + Math.cos(a) * rad, y + Math.sin(a) * rad)
+  }
+  c.closePath()
+  c.fill()
+  c.strokeStyle = '#10131c'
+  c.lineWidth = r * 0.28
+  c.lineCap = 'round'
+  c.lineJoin = 'round'
+  c.beginPath()
+  c.moveTo(x - r * 0.42, y + r * 0.02)
+  c.lineTo(x - r * 0.1, y + r * 0.36)
+  c.lineTo(x + r * 0.45, y - r * 0.3)
+  c.stroke()
+  c.restore()
+}
+
+/** Avatar + name row, left aligned at x, vertically centred on y. */
+export function authorRow(f: FrameCtx, g: Glow, x: number, y: number, size: number, ink: string) {
+  const { c, u, rect } = f
+  const name = handleOf(f)
+  const fs = size * 0.58
+  const tw = Math.min(measure(f, name, fs), rect.w * 0.6)
+  avatarTile(f, x + size / 2, y, size, g)
+  label(f, name, x + size + 14 * u, y, fs, ink, { weight: 700, max: tw })
+  verified(c, x + size + 14 * u + tw + 20 * u, y, size * 0.2)
+}
+
+/** Header above the photo, as on the reference card. */
+export function topbar(f: FrameCtx, g: Glow, _dark: boolean, ink: string) {
+  const { u, rect } = f
+  authorRow(f, g, rect.x + 4 * u, rect.y - 74 * u, 56 * u, ink)
+}
+
+/** Pill with avatar + name that sits on top of the photo. */
+export function authorChip(f: FrameCtx, g: Glow, x: number, y: number, mode: 'glass' | 'white' | 'neon') {
+  const { c, u } = f
+  const name = handleOf(f)
+  const h = 66 * u
+  const size = 50 * u
+  const fs = 29 * u
+  const tw = Math.min(measure(f, name, fs), f.rect.w * 0.5)
+  const w = 8 * u + size + 14 * u + tw + 12 * u + 26 * u + 16 * u
+  c.save()
+  rr(c, x, y, w, h, h / 2)
+  if (mode === 'white') {
+    c.shadowColor = 'rgba(0,0,0,0.35)'
+    c.shadowBlur = 20 * u
+    c.fillStyle = 'rgba(255,255,255,0.94)'
+  } else {
+    c.fillStyle = mode === 'glass' ? 'rgba(10,12,20,0.55)' : 'rgba(8,10,18,0.82)'
+  }
+  c.fill()
+  c.shadowBlur = 0
+  if (mode === 'neon') {
+    c.strokeStyle = gradAcross(f, g, x, y, x + w, y + h)
+    c.lineWidth = 3 * u
+    c.shadowColor = g.g[1]
+    c.shadowBlur = 16 * u
+  } else {
+    c.strokeStyle = mode === 'glass' ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.08)'
+    c.lineWidth = 2 * u
+  }
+  c.stroke()
+  c.restore()
+  avatarTile(f, x + 8 * u + size / 2, y + h / 2, size, g, true)
+  label(f, name, x + 8 * u + size + 14 * u, y + h / 2, fs, mode === 'white' ? '#171a24' : '#ffffff', { weight: 700, max: tw })
+  verified(c, x + 8 * u + size + 14 * u + tw + 20 * u, y + h / 2, 12 * u)
+}
+
+/** Shifts the photo down and shortens the bottom margin to make room for the header row. */
+export function withHeader(fr: FrameDef): FrameDef {
+  return {
+    ...fr,
+    layout: (W, H, u) => {
+      const r = fr.layout(W, H, u)
+      return { ...r, y: r.y + 60 * u, h: r.h - 6 * u }
+    },
+  }
 }

@@ -1,5 +1,5 @@
 import { alpha, fill, handleOf, label, measure } from './art-kit'
-import { type Glow, footer, glowRing, gradAcross, pick, pixelAvatar, sparkle4 } from './glow-kit'
+import { type Glow, avatarTile, glowRing, gradAcross, pick, sparkle4, topbar, withHeader } from './glow-kit'
 import { blurredCover } from './soft-kit'
 import { type FrameDef, pad, rr } from './types'
 
@@ -21,7 +21,7 @@ const glow: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky', 'rose').map((g) 
     c.fillRect(0, 0, W, H)
     glowRing(f, g, 10 * u, 8 * u)
   },
-  front: (f) => footer(f, g, true, 'rgba(255,255,255,0.78)'),
+  front: (f) => topbar(f, g, true, 'rgba(255,255,255,0.78)'),
 }))
 
 /* 2. Viền ánh sáng (sáng) */
@@ -35,7 +35,7 @@ const glowLight: FrameDef[] = pick('aurora', 'peach', 'mint', 'rose').map((g) =>
     fill(f, g.light)
     glowRing(f, g, 10 * u, 8 * u, { blur: 26, bloom: 0.55 })
   },
-  front: (f) => footer(f, g, false, g.ink),
+  front: (f) => topbar(f, g, false, g.ink),
 }))
 
 /* 3. Ánh sáng lấy từ chính ảnh */
@@ -68,7 +68,7 @@ const fromPhoto: FrameDef[] = ambient.map((a) => ({
     rr(c, rect.x - 6 * u, rect.y - 6 * u, rect.w + 12 * u, rect.h + 12 * u, rect.r + 6 * u)
     c.stroke()
   },
-  front: (f) => footer(f, { id: 'x', name: 'x', g: ['#ffffff', '#e8eeff', '#ffffff'], bg: '', light: '', ink: '' }, true, 'rgba(255,255,255,0.85)'),
+  front: (f) => topbar(f, { id: 'x', name: 'x', g: ['#ffffff', '#e8eeff', '#ffffff'], bg: '', light: '', ink: '' }, true, 'rgba(255,255,255,0.85)'),
 }))
 
 /* 4. Viền kép với chấm góc */
@@ -95,7 +95,7 @@ const double: FrameDef[] = pick('aurora', 'sky', 'rose', 'mint').map((g) => ({
     void W
     void H
   },
-  front: (f) => footer(f, g, true, 'rgba(255,255,255,0.78)'),
+  front: (f) => topbar(f, g, true, 'rgba(255,255,255,0.78)'),
 }))
 
 /* 5. Chip tác giả phía trên */
@@ -112,8 +112,8 @@ const author: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky').map((g) => ({
   front: (f) => {
     const { c, u, rect } = f
     const h = handleOf(f)
-    const off = f.avatar ? 104 * u : 0
-    pixelAvatar(f, rect.x + 44 * u, 92 * u, 76 * u, g)
+    const off = 104 * u
+    avatarTile(f, rect.x + 44 * u, 92 * u, 76 * u, g)
     label(f, h, rect.x + off, 76 * u, 38 * u, '#ffffff', { max: rect.w * 0.5 })
     const tx = rect.x + off + Math.min(measure(f, h, 38 * u), rect.w * 0.5) + 26 * u
     c.fillStyle = g.g[1]
@@ -130,7 +130,6 @@ const author: FrameDef[] = pick('aurora', 'peach', 'mint', 'sky').map((g) => ({
     c.lineTo(tx + 7 * u, 70 * u)
     c.stroke()
     label(f, f.caption, rect.x + off, 116 * u, 26 * u, 'rgba(255,255,255,0.6)', { weight: 500, max: rect.w * 0.6 })
-    label(f, `X : ${h}`, rect.x + rect.w, rect.y + rect.h + 62 * u, 24 * u, 'rgba(255,255,255,0.7)', { align: 'right', weight: 500, max: rect.w * 0.5 })
   },
 }))
 
@@ -164,10 +163,10 @@ const stack: FrameDef[] = pick('aurora', 'peach', 'mint', 'rose').map((g) => ({
     sheet(0.035, 0.5, g.g[1], g.g[2], 8 * u)
     glowRing(f, g, 8 * u, 5 * u, { blur: 22, bloom: 0.7 })
   },
-  front: (f) => footer(f, g, true, 'rgba(255,255,255,0.78)'),
+  front: (f) => topbar(f, g, true, 'rgba(255,255,255,0.78)'),
 }))
 
 void sparkle4
 void gradAcross
 export type { Glow }
-export const GLOW_A: FrameDef[] = [...glow, ...glowLight, ...fromPhoto, ...double, ...author, ...stack]
+export const GLOW_A: FrameDef[] = [...glow, ...glowLight, ...fromPhoto, ...double, ...stack].map(withHeader).concat(author)

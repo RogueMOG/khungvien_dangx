@@ -1,6 +1,6 @@
 # Framey
 
-Framey lets you drop in a photo, preview 310+ frames on it, and export the result for posts on X, websites and forums. The preview and a 1080px download with a small watermark are free. A 2400px export with no watermark unlocks for one photo with a 0.10 USDC payment on Arc Testnet.
+Framey lets you drop in a photo, preview 330+ frames on it, and export the result for posts on X, websites and forums. The preview and a 1080px download with a small watermark are free. A 2400px export with no watermark unlocks for one photo with a 0.10 USDC payment on Arc Testnet.
 
 Built with [Arc Studio](https://studio.arc.io)
 

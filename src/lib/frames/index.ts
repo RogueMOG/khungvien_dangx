@@ -4,6 +4,7 @@ import { LAYOUT_FRAMES } from './creator-layouts'
 import { ORIGINAL } from './creator-original'
 import { GLOW_A } from './glow-a'
 import { GLOW_B } from './glow-b'
+import { GLOW_C } from './glow-c'
 import { ART_A } from './art-a'
 import { ART_B } from './art-b'
 import { ART_C } from './art-c'
@@ -15,7 +16,7 @@ import type { CategoryId, FrameDef } from './types'
 
 export type { CategoryId, FrameDef } from './types'
 
-const RAW: FrameDef[] = [...GLOW_A, ...GLOW_B, ...LAYOUT_FRAMES, ...CREATOR_FRAMES, ...ART_A, ...ART_B, ...ART_C, ...ART_D, ...BASIC_FRAMES, ...STYLED_FRAMES, ...MOCKUP_FRAMES, ...DECOR_FRAMES]
+const RAW: FrameDef[] = [...GLOW_A, ...GLOW_B, ...GLOW_C, ...LAYOUT_FRAMES, ...CREATOR_FRAMES, ...ART_A, ...ART_B, ...ART_C, ...ART_D, ...BASIC_FRAMES, ...STYLED_FRAMES, ...MOCKUP_FRAMES, ...DECOR_FRAMES]
 
 /** The reference frame the user supplied, pinned first. */
 const SAMPLE: FrameDef[] = [ORIGINAL]
